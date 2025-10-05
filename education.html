@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Education — Priya K.</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(180deg, #0f1724 0%, #071027 100%);
+        color: white;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding-top: 60px;
+      }
+      .container {
+        width: 90%;
+        max-width: 800px;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(8px);
+      }
+      h1 {
+        text-align: center;
+        color: #6c63ff;
+        margin-bottom: 30px;
+      }
+      .edu-card {
+        margin-bottom: 25px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 12px;
+      }
+      .edu-card h3 {
+        margin: 0 0 6px 0;
+      }
+      .edu-card p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 14px;
+      }
+      .progress {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        overflow: hidden;
+        height: 12px;
+        margin-top: 12px;
+      }
+      .bar {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, #6c63ff, #00c2ff);
+        border-radius: 10px;
+        transition: width 1.5s ease-in-out;
+      }
+      footer {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 40px;
+        font-size: 13px;
+      }
+      a.back {
+        display: inline-block;
+        margin-bottom: 20px;
+        text-decoration: none;
+        color: #00c2ff;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="index.html" class="back">← Back to Portfolio</a>
+      <h1>My Education Journey</h1>
+
+      <div class="edu-card">
+        <h3>SSLC — N. Krishnaswamy Mudaliar Higher Secondary School</h3>
+        <p>Percentage: 92%</p>
+        <div class="progress"><div class="bar" data-width="92%"></div></div>
+      </div>
+
+      <div class="edu-card">
+        <h3>HSC — N. Krishnaswamy Mudaliar Higher Secondary School</h3>
+        <p>Percentage: 88%</p>
+        <div class="progress"><div class="bar" data-width="88%"></div></div>
+      </div>
+
+      <div class="edu-card">
+        <h3>UG — DKM College for Women, Vellore</h3>
+        <p>Bachelor of Computer Applications (BCA) — Percentage: 85%</p>
+        <div class="progress"><div class="bar" data-width="85%"></div></div>
+      </div>
+
+      <div class="edu-card">
+        <h3>PG — Ganadipathy Tulsi’s Jain Engineering College</h3>
+        <p>Master of Computer Applications (MCA) — Pursuing</p>
+        <div class="progress"><div class="bar" data-width="70%"></div></div>
+      </div>
+
+      <footer>© <span id="year"></span> Priya K. — Education Overview</footer>
+    </div>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Animate progress bars when visible
+      const bars = document.querySelectorAll(".bar");
+      const animateBars = () => {
+        bars.forEach((bar) => {
+          const rect = bar.getBoundingClientRect();
+          if (rect.top < window.innerHeight) {
+            bar.style.width = bar.dataset.width;
+          }
+        });
+      };
+      window.addEventListener("scroll", animateBars);
+      window.addEventListener("load", animateBars);
+    </script>
+  </body>
+</html>

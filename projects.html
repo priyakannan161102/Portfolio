@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects — Priya K.</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --accent: #6c63ff;
+        --glass: rgba(255, 255, 255, 0.08);
+        --muted: rgba(255, 255, 255, 0.75);
+        --text: rgba(255, 255, 255, 0.95);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(180deg, #0f1724 0%, #071027 100%);
+        color: var(--text);
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      /* Rotating background */
+      .bg-rotator {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .layer {
+        position: absolute;
+        width: 160vmax;
+        height: 160vmax;
+        top: 50%;
+        left: 50%;
+        border-radius: 50%;
+        filter: blur(28px) saturate(120%);
+        mix-blend-mode: overlay;
+        opacity: 0.9;
+      }
+
+      .layer.l1 {
+        background: url("https://images.unsplash.com/photo-1523475496153-3d6cc1e3f1e0?q=80&w=1600&auto=format&fit=crop")
+          center/cover;
+        animation: spinSlow 60s linear infinite;
+      }
+      .layer.l2 {
+        background: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop")
+          center/cover;
+        animation: spinReverse 95s linear infinite;
+        opacity: 0.65;
+        filter: blur(36px);
+      }
+      .layer.l3 {
+        background: url("https://images.unsplash.com/photo-1517816743773-6e0fd518b4a6?q=80&w=1600&auto=format&fit=crop")
+          center/cover;
+        animation: spinSlow 140s linear infinite;
+        opacity: 0.5;
+        filter: blur(44px);
+      }
+      @keyframes spinSlow {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+      @keyframes spinReverse {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        to {
+          transform: translate(-50%, -50%) rotate(-360deg);
+        }
+      }
+
+      .container {
+        position: relative;
+        z-index: 2;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 80px 20px;
+      }
+
+      h1 {
+        text-align: center;
+        color: var(--accent);
+        font-size: 2rem;
+        margin-bottom: 40px;
+      }
+
+      .back {
+        display: inline-block;
+        color: #00c2ff;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+      }
+
+      .project-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        backdrop-filter: blur(6px);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .project-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 40px rgba(108, 99, 255, 0.35);
+      }
+
+      .project-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(108, 99, 255, 0.25),
+          rgba(0, 194, 255, 0.25)
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 0;
+      }
+
+      .project-card:hover::before {
+        opacity: 1;
+      }
+
+      .project-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .project-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: white;
+      }
+
+      .project-desc {
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+
+      .tech {
+        font-size: 0.8rem;
+        color: #00c2ff;
+        font-weight: 600;
+      }
+
+      footer {
+        text-align: center;
+        color: var(--muted);
+        margin-top: 50px;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-rotator">
+      <div class="layer l1"></div>
+      <div class="layer l2"></div>
+      <div class="layer l3"></div>
+    </div>
+
+    <div class="container">
+      <a href="index.html" class="back">← Back to Portfolio</a>
+      <h1>My Projects</h1>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-content">
+            <div class="project-title">Online Examination Portal</div>
+            <div class="project-desc">
+              A MERN-based portal enabling admins to add, edit, and evaluate
+              MCQs, and users to take timed tests with real-time scoring.
+            </div>
+            <div class="tech">MongoDB • Express • React • Node</div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-content">
+            <div class="project-title">AI Resume Screening System</div>
+            <div class="project-desc">
+              AI-powered tool that analyzes resumes, ranks candidates using NLP,
+              and integrates with a MySQL backend.
+            </div>
+            <div class="tech">Spring Boot • MySQL • React • NLP</div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-content">
+            <div class="project-title">College Management System</div>
+            <div class="project-desc">
+              Web-based system that manages college registration, departments,
+              and staff data with authentication and CRUD support.
+            </div>
+            <div class="tech">Java • Spring Boot • MySQL</div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-content">
+            <div class="project-title">Personal Portfolio Website</div>
+            <div class="project-desc">
+              A stylish HTML/CSS/Bootstrap portfolio showcasing projects,
+              education, and contact info with rotating backgrounds.
+            </div>
+            <div class="tech">HTML • CSS • Bootstrap</div>
+          </div>
+        </div>
+      </div>
+
+      <footer>© <span id="year"></span> Priya K. — Projects Showcase</footer>
+    </div>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
